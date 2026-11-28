@@ -52,8 +52,8 @@
             }
 
         }
-
-        static void Main()
+        //Using Where Condition of Linquery
+        static void Main2()
         {
             AddRecs();
             //Using Where
@@ -74,10 +74,60 @@
             var emps2 = from emp in lstEmp
                         where emp.Basic > 11000 || emp.Name.StartsWith('V')
                         select new { emp.EmpNo, emp.Name };
-            //in this 
+            //in this 'emps2' have the anonymous specific type of propesties
             foreach(var item in emps2)
             {
                 Console.WriteLine(item.EmpNo+" "+item.Name);
+            }
+        }
+        //Using Join ---------->to link two tables/collection whith the same property
+        public static void Main3()
+        {
+            AddRecs();
+
+            var emps = from emp in lstEmp
+                       join dept in lstDept
+                       on emp.DeptNo equals dept.DeptNo
+                       select new { emp, dept };          //In this Query we are joining two list with the 'join' keyword 
+                                                            //having the datatype of IEnumerable type property of emp & dept
+            //looping/iterate the values
+            foreach(var item in emps)
+            {
+                Console.WriteLine(item.emp.Name+" work in: "+item.dept.DeptName);
+            }
+
+            var emps1 = from emp in lstEmp
+                        join dept in lstDept
+                        on emp.DeptNo equals dept.DeptNo
+                        select new { emp.Name, dept.DeptNo };
+            //Having specific two property of anonymous type
+
+            
+        }
+        //Using orderby ------->default is Assending 
+        public static void Main()
+        {
+            AddRecs();
+            var emps = from emp in lstEmp
+                       orderby emp.Name 
+                       select emp;           //by ascending order
+
+            var emps1 = from emp in lstEmp
+                        orderby emp.Name descending
+                        select emp.Name;          //by Descending Order
+
+            //foreach(var item in emps)
+            //{
+            //    Console.WriteLine(item.Name);
+            //}
+
+            var emps2 = from emp in lstEmp
+                        orderby emp.DeptNo ascending, emp.Name descending
+                        select new { emp.Name, emp.DeptNo };
+            //in this query it order by deptNo by ascending or it DeptNo is same then it orderBy name in Descending order
+            foreach(var item in emps2)
+            {
+                Console.WriteLine(item.Name+" & "+item.DeptNo);
             }
         }
     }
