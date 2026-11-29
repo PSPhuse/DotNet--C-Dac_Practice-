@@ -31,8 +31,39 @@ namespace ParallelLinqEg_Day_6
 
         public static void Main()
         {
+            AddRecs();
+            AddRecs2();
+            Stopwatch stopWatch = new Stopwatch();
+            stopWatch.Start();
+
+            //var emps = lstEmp.Select(emp => new { Name = LongRunningFunc(emp.Name), emp.EmpNo });
+            var emps = lstEmp.AsParallel().WithDegreeOfParallelism(2).Select(emp => new { Name = LongRunningFunc(emp.Name), emp.EmpNo });
+
+            var emps1 = lstEmp.AsParallel().Select(emp => new { Name = LongRunningFunc(emp.Name), emp.EmpNo });
+            var emps2 = lstEmp.AsParallel().AsOrdered().Select(emp => new { Name = LongRunningFunc(emp.Name), emp.EmpNo });
+            var emps3 = lstEmp.AsParallel().AsOrdered().WithDegreeOfParallelism(4).Select(emp => new { Name = LongRunningFunc(emp.Name), emp.EmpNo });
+            foreach(var item in emps3)
+            {
+                Console.WriteLine(item.Name+"->"+item.EmpNo);
+            }
+
+            stopWatch.Stop();
+            Console.WriteLine("Elapsed Time is {0} ms", stopWatch.ElapsedMilliseconds);
 
         }
+        public static string LongRunningFunc(string s)
+        {
+            System.Threading.Thread.Sleep(10);
+            return s.ToUpper();
+        }
+        public static void AddRecs2()
+        {
+            for (int i = 0; i < 200; i++)
+            {
+                lstEmp.Add(new Employee { EmpNo = i + 1, Name = "Vikram" + (i + 1), Basic = 10000, DeptNo = 10, Gender = "M" });
+            }
+        }
+
         static void Main12(string[] args)
         {
             AddRecs();

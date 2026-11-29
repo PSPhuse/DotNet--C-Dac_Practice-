@@ -16,6 +16,7 @@
   <Project Path="LinqEg_Day-6/LinqEg_Day-6.csproj" Id="5bc01dfd-7e09-4675-ab25-78001eb03cd4" />
   <Project Path="Overriden_Eg/Overriden_Eg.csproj" />
   <Project Path="ParallelLinqEg_Day-6/ParallelLinqEg_Day-6.csproj" Id="14670740-255d-4a71-af0d-ce3c409ae9bc" />
+  <Project Path="WorkingWithThread_Day-6/WorkingWithThread_Day-6.csproj" Id="39a6a61e-ef89-4c41-afc9-18254ddca90d" />
   <Project Path="WorkWithArray_Day-4/WorkWithArray_Day-4.csproj" Id="cda6519c-a0fb-4c4f-8b15-868a6a9223f1" />
   <Project Path="WorkWithCollections_Day-4/WorkWithCollections_Day-4.csproj" Id="b4673fd3-f0ae-4db5-b5d4-04f561a62b48" />
 </Solution>

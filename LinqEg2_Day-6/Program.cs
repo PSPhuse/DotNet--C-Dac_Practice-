@@ -177,7 +177,7 @@
 
         }
         // immediate Execution
-        public static void Main()
+        public static void Main7()
         {
             AddRecs();
             //In deferred execution, the LINQ query does not execute when you create it.
@@ -190,12 +190,74 @@
             //Console.WriteLine("2:"+emps.GetType);
 
             lstEmp.RemoveAt(0);
+            
+            lstEmp.Add(new Employee { EmpNo = 9, Name = "New", Basic = 11000, DeptNo = 40, Gender = "F" });
             foreach(var item in emps)
             {
                 Console.WriteLine(item.EmpNo);
             }
 
         }
+
+        //Single Group
+        public static void Main8()
+        {
+            AddRecs();
+            var emps = from emp in lstEmp
+                       group emp by emp.DeptNo;
+            foreach(var item in emps)
+            {
+                Console.WriteLine("Group :"+item.Key);
+                foreach(var e in item)
+                {
+                    Console.WriteLine(e.DeptNo);
+                }
+                Console.WriteLine();
+            }
+        }
+
+        //Grouping with name
+        public static void Main9()
+        {
+            AddRecs();
+
+            var emps = from emp in lstEmp
+                       group emp by emp.DeptNo into group1
+                       select group1;
+
+            foreach(var item in emps)
+            {
+                Console.WriteLine(item.Key);
+                foreach(var e in item)
+                {
+                    Console.WriteLine(e.EmpNo);
+                }
+                Console.WriteLine();
+            }
+        }
+        //Grouping with properties
+        public static void Main()
+        {
+            AddRecs();
+
+            var emps = from emp in lstEmp
+                       group emp by emp.DeptNo into group1
+                       select new { group1, Count = group1.Count(), Max = group1.Max(x => x.Basic), Min = group1.Min(x => x.Basic) };
+            foreach(var item in emps)
+            {
+                Console.WriteLine("Group Name: "+item.group1.Key);
+                Console.WriteLine("No of Records : "+item.Count);
+                Console.WriteLine("Min Sal in Group: "+item.Min);
+                Console.WriteLine("Max Sal in Group: " + item.Max);
+
+                foreach(var e in item.group1)
+                {
+                    Console.WriteLine(e);
+                }
+                Console.WriteLine();
+            }
+        }
+
     }
     public class Employee
     {
