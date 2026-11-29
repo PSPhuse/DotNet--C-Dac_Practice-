@@ -101,7 +101,7 @@
             }
         }
         //Using Join
-        public static void Main()
+        public static void Main4()
         {
             AddRecs();
 
@@ -120,6 +120,81 @@
 
             var emps1 = lstEmp.Join(lstDept, emp => emp.DeptNo, dept => dept.DeptNo, 
                                    (emp, dept) => new { emp.Name, dept.DeptName });
+        }
+
+        //To select Single record from Collection --->Using Single & SingleOrDefault Keyword
+        public static void Main5()
+        {
+            AddRecs();
+            /* -----------> For Single <-----------------
+             -Single return first matching record if found but record is not found then it raise an error
+             - if the condition match more than one record then it gives an error
+            */
+            var emp = lstEmp.Single(e => e.EmpNo == 1);  //run if Record Found
+            //var emp1 = lstEmp.Single(e => e.EmpNo == 10); //error if Record is not Found
+            //var emp2 = lstEmp.Single(e => e.Basic > 10000);
+
+            Console.WriteLine(emp.Name);
+
+            /*
+             ---------->For SingleOrDefault <-----------------
+                -it Works in all of following condition it return 'null' if record id not found 
+                -match multiple record it gives an error
+            */
+            var emp3 = lstEmp.SingleOrDefault(e => e.EmpNo == 1);    //return matches record
+            var emp4 = lstEmp.SingleOrDefault(e => e.EmpNo == 10)!;   //null  --record not found
+            //var emp5 = lstEmp.SingleOrDefault(e => e.Basic > 10000);  --error dur to matching multiple records
+
+            Console.WriteLine("Emp3: "+emp3.Name);
+            Console.WriteLine("Emp4: "+emp4.Name);
+        }
+        //deffered execution
+        public static void Main6()
+        {
+            //In deferred execution, the LINQ query does not execute when you create it.
+            //It executes later, when you actually access or iterate over its results.            
+            //it is by default deferred execution in Linquery
+                        AddRecs();
+            var emps = from emp in lstEmp
+                       select emp;          //here if it is execute when you create it the record is available in lstEmp is 8
+
+            var eamps1 = lstEmp.Select(emp => emp);
+
+            Console.WriteLine();
+            lstEmp.RemoveAt(0);       //remove the one record
+
+            foreach(var item in emps)       //but it available only 7 record 
+            {                               //Because it execute when access or iterate over records (called Defferd Execution)
+                Console.WriteLine(item.EmpNo);
+            }
+            Console.ReadLine();
+            lstEmp.Add(new Employee { EmpNo = 9, Name = "New Rec", Basic = 15000, DeptNo = 5, Gender = "M" });
+
+            foreach(var item in emps)   //latest updated record 8 return
+            {
+                Console.WriteLine(item.EmpNo);
+            }
+
+        }
+        // immediate Execution
+        public static void Main()
+        {
+            AddRecs();
+            //In deferred execution, the LINQ query does not execute when you create it.
+            //It executes later, when you actually access or iterate over its results.AddRecs();
+
+            var emps = lstEmp.Select(emp => emp);
+            //Console.WriteLine("1:"+emps.GetType);
+            //to make it immediate execution convert it into any collection
+            emps = emps.ToList();
+            //Console.WriteLine("2:"+emps.GetType);
+
+            lstEmp.RemoveAt(0);
+            foreach(var item in emps)
+            {
+                Console.WriteLine(item.EmpNo);
+            }
+
         }
     }
     public class Employee

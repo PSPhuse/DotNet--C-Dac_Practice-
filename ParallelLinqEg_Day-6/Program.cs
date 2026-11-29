@@ -28,9 +28,29 @@ namespace ParallelLinqEg_Day_6
         Parallel LINQ (PLINQ) is an extension of LINQ that allows you to execute query 
         operations on multiple threads simultaneously, using multiple CPU cores where possible. 
         */
-        static void Main(string[] args)
+
+        public static void Main()
         {
-            
+
+        }
+        static void Main12(string[] args)
+        {
+            AddRecs();
+
+            Stopwatch stopWatch = new Stopwatch();
+
+            stopWatch.Start();
+
+            //var emps = lstEmp.Select(emp => new { emp.Name, emp.EmpNo });
+            var emps = lstEmp.AsParallel().WithDegreeOfParallelism(4).Select(emp => emp.Name);
+            var emps1 = lstEmp.AsParallel().Select(emp => new { emp.Name, emp.EmpNo });
+
+            foreach(var emp in emps)
+            {
+                Console.WriteLine(emp);
+            }
+            stopWatch.Stop();
+            Console.WriteLine("Elapsed Time is {0} ms", stopWatch.ElapsedMilliseconds);
         }
     }
     public class Employee
