@@ -54,7 +54,7 @@
             t1.Join();  //Waithing call --Wait for thread t1 to complete
             
         }
-        //
+        //----------->Painding form Day-6 of (Working With Thread) Main-4
         static void Func1()
         {
             for(int i = 0;i<1000;i++)
