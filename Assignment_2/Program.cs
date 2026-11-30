@@ -9,11 +9,21 @@
             Employee e3 = new Employee("Amol");
             Employee e4 = new Employee();
 
-            Console.WriteLine(e1.EmpNo);
-            Console.WriteLine(e2.EmpNo);
+            Console.WriteLine("Emp No: "+e1.EmpNo);
+            Console.WriteLine("Emp No: "+e2.EmpNo);
 
             e1.GetNetSalary();
             e4.GetNetSalary();
+
+            Employee o1 = new Employee();
+            Employee o2 = new Employee();
+            Employee o3 = new Employee();
+            Console.WriteLine("Emp No: "+o1.EmpNo);
+            Console.WriteLine("Emp No: "+o2.EmpNo);
+            Console.WriteLine("Emp No: "+o3.EmpNo);
+            Console.WriteLine("Emp No: "+o3.EmpNo);
+            Console.WriteLine("Emp No: "+o2.EmpNo);
+            Console.WriteLine("Emp No: "+o1.EmpNo);
 
 
 
@@ -43,14 +53,10 @@
             }
         }
         public static int empNo = 0;
-        public int EmpNo 
-        { 
-            get 
-            { 
-                return empNo;
-            }
-        }
+        public int EmpNo { get; set; }
 
+        public static int count;
+        public static int Count { get; set; }
         public decimal basic;
         public decimal Basic
         {
@@ -92,7 +98,7 @@
             Name = name;
             Basic = basic;
             DeptNo = deptno;
-            EmpNo = EmpNo + 1;     //----------->Trying to auto increament the value of EmpNo field   
+            EmpNo = Count++;     //----------->Trying to auto increament the value of EmpNo field   
         }
 
     }

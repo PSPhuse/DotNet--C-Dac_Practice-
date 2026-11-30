@@ -4,7 +4,7 @@ namespace Inheritance_Assignment
 {
     internal class Program
     {
-        static void Main1()
+        static void Main()
         {
 
             Car c1 = new Car(1234,"Toyota","Laxus",250,4);
@@ -171,7 +171,7 @@ namespace Interfaces_Assignment_3
         public static int? Id { get; set; }
         public static string? Name { get; set; }
         public static double Amount { get; set; }
-        public static void Main()
+        public static void Main3()
         {
             //Console.WriteLine("Enter Order Id");
             //id = Console.ReadLine();
