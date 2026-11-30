@@ -36,7 +36,7 @@ namespace WorkingWithTask_Day_7
             }
         }
         //Calling method with void return type and parameter
-        static void Main()
+        static void Main1()
         {
             //Task.Factory.StartNew() ------>Take One Parameter
                                       //-------> to give multiple parameter we can use
@@ -73,6 +73,78 @@ namespace WorkingWithTask_Day_7
             {
                 Console.WriteLine("Second Func called from {0},{1}", Thread.CurrentThread.ManagedThreadId, i);
             }
+        }
+    }
+}
+
+namespace returnTypeWithParameter
+{
+    class Program
+    {
+        static void Main2()
+        {
+            //Task t1 = new Task(Func1,"Value Passed");
+            //t1.Start();
+            //t1.Wait();
+
+            Task<int> t1 = new Task<int>(Func2, "Passed Value");
+            t1.Start();
+            t1.Wait();
+
+            Task<int> t2 = Task<int>.Run(Func1);
+            Task<int> t3 = Task<int>.Factory.StartNew(Func2, "Passed Value");
+
+            //if (!t2.IsCompleted)
+            //    t2.Wait();       //waithing call, like Thread.Join()
+
+            //var retval = Func1();
+            var retval = t1.Result; //also a waiting call
+            Console.WriteLine("End Value of Retval :"+retval);
+
+            var retval2 = t3.Result;
+            Console.WriteLine("End Vakue of Task3 :"+retval2);
+
+
+        }
+        static int Func1()
+        {
+            int i = 0;
+            for (i = 0; i < 10; i++)
+            {
+                Console.WriteLine("first Func called from {0},{1}", Thread.CurrentThread.ManagedThreadId, i);
+            }
+            return i;
+        }
+
+        static int Func2(object o)
+        {
+            int i;
+            for (i = 0; i < 10; i++)
+            {
+                Console.WriteLine("Second Func called from {0},{1}", Thread.CurrentThread.ManagedThreadId, i);
+            }
+            return i;
+        }
+
+        static void Main()
+        {
+            Console.WriteLine("code before Task");
+            Task<int> t1 = Task<int>.Run(Func3);
+
+            t1.ContinueWith(ContinueFunction);
+            Console.WriteLine("Other code continues");
+
+            t1.Wait();
+        }
+        static int Func3()
+        {
+            System.Threading.Thread.Sleep(3000);
+            return 100;
+        }
+        static void ContinueFunction(Task<int> t)
+        {
+            Console.WriteLine("task over");
+            Console.WriteLine(t.Result);
         }
     }
 }
