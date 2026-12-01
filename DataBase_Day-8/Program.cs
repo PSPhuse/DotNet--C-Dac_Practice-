@@ -24,7 +24,15 @@ namespace DataBase_Day_8
             //DeleteData(obj2);
             //DeleteData1(obj2);
 
-            ReadSingle();
+            //ReadSingle();
+            //ReadMultipleRecord();
+            //NextDataReader();
+
+            List<Employee> lst = GetAllEmployee();
+            foreach(Employee emp in lst)
+            {
+                Console.WriteLine($"{emp.EmpNo} {emp.Name} {emp.Basic} {emp.DeptNo}");
+            }
         }
         static void Connect()
         {
@@ -342,6 +350,8 @@ namespace DataBase_Day_8
                 readSingle.CommandText = "Select Name from Employees where EmpNo = 5";
 
                 var name = readSingle.ExecuteScalar(); //----------->is used to write Single Record of data
+                                                       //----------->it read the only one value of the specfifed record
+                                                       //---------->it query gives multiple record as output then it select very first record of rirst column which is 
                 Console.WriteLine("Read data Successfully");
                 Console.WriteLine(name);
             }
@@ -352,6 +362,146 @@ namespace DataBase_Day_8
             finally
             {
                 cn.Close();
+                Console.WriteLine("Closed....");
+            }
+        }
+
+        static void ReadMultipleRecord()
+        {
+            SqlConnection cn = new SqlConnection();
+            cn.ConnectionString = "Data Source=(localdb)\\ProjectModels;Initial Catalog=HydNov26;Integrated Security=True";
+
+            try
+            {
+                cn.Open();
+
+                SqlCommand readMulti = new SqlCommand();
+                readMulti.Connection = cn;
+                readMulti.CommandType = CommandType.Text;
+                readMulti.CommandText = "Select * from Employees ";
+
+                SqlDataReader rec = readMulti.ExecuteReader();
+                while(rec.Read())
+                {
+                    Console.WriteLine(rec["Name"]);
+                }
+                rec.Close();
+            }
+            catch(Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            finally
+            {
+                cn.Close();
+                Console.WriteLine("Closed....");
+            }
+        }
+
+        static void NextDataReader()
+        {
+            SqlConnection cn = new SqlConnection();
+            cn.ConnectionString = "Data Source=(localdb)\\ProjectModels;Initial Catalog=HydNov26;Integrated Security=True";
+
+            try
+            {
+                cn.Open();
+
+                SqlCommand nextReader = new SqlCommand();
+                nextReader.Connection = cn;
+                nextReader.CommandType = CommandType.Text;
+                nextReader.CommandText = "select * from Employees; select * from Departments";
+
+                SqlDataReader nextR1 = nextReader.ExecuteReader();
+
+                while(nextR1.Read())
+                {
+                    Console.WriteLine("Name is :"+nextR1["Name"]);
+                }
+
+                Console.WriteLine("--------NextRes-----------");
+                nextR1.NextResult();
+                while(nextR1.Read())
+                {
+                    Console.WriteLine("Dept Name: "+nextR1["DeptName"]);
+                }
+                nextR1.Close();
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            finally
+            {
+                cn.Close();
+            }
+        }
+
+        static List<Employee> GetAllEmployee()
+        {
+            List<Employee> lstEmp = new List<Employee>();
+            SqlConnection con = new SqlConnection();
+            con.ConnectionString = "Data Source=(localdb)\\ProjectModels;Initial Catalog=HydNov26;Integrated Security=True";
+
+            try
+            {
+                con.Open();
+                
+                SqlCommand readList = new SqlCommand();
+                readList.Connection = con;
+                readList.CommandType = CommandType.Text;
+                readList.CommandText = "Select * from Employees";
+
+                SqlDataReader data = readList.ExecuteReader();
+                while(data.Read())
+                {
+                    Employee emp = new Employee()
+                    {
+                        EmpNo = Convert.ToInt32(data["EmpNo"]),
+                        Name = data["Name"].ToString(),
+                        Basic = Convert.ToDecimal(data["Basic"]),
+                        DeptNo = Convert.ToInt32(data["DeptNo"])
+                    };
+                    lstEmp.Add(emp);
+                }
+                data.Close();
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            finally
+            {
+                con.Close();
+                Console.WriteLine("Closed....");
+            }
+            return lstEmp;
+        }
+
+        static Employee GetSingleEmployee()
+        {
+            SqlConnection con = new SqlConnection();
+            con.ConnectionString = "Data Source=(localdb)\\ProjectModels;Initial Catalog=HydNov26;Integrated Security=True";
+
+            try
+            {
+                con.Open();
+
+                SqlCommand single = new SqlCommand();
+                single.Connection = con;
+                single.CommandType = CommandType.Text;
+                single.CommandText = "Select Name From Employee";
+
+                var result = single.ExecuteScalar();
+            }
+             catch(Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            finally
+            {
+                con.Close();
                 Console.WriteLine("Closed....");
             }
         }
