@@ -27,11 +27,25 @@ namespace DataBase_Day_8
             //ReadSingle();
             //ReadMultipleRecord();
             //NextDataReader();
-
+            /*
             List<Employee> lst = GetAllEmployee();
-            foreach(Employee emp in lst)
+            foreach(Employee emp1 in lst)
             {
-                Console.WriteLine($"{emp.EmpNo} {emp.Name} {emp.Basic} {emp.DeptNo}");
+                Console.WriteLine($"{emp1.EmpNo} {emp1.Name} {emp1.Basic} {emp1.DeptNo}");
+            }
+            */
+            Employee emp = GetSingleEmployee();
+
+            if (emp != null)
+            {
+                Console.WriteLine("EmpNo :"+emp.EmpNo);
+                Console.WriteLine("Name :"+emp.Name);
+                Console.WriteLine("Basic :"+emp.Basic);
+                Console.WriteLine("DeptNo :"+emp.DeptNo);
+            }
+            else
+            {
+                Console.WriteLine("Employee not found");
             }
         }
         static void Connect()
@@ -481,6 +495,7 @@ namespace DataBase_Day_8
 
         static Employee GetSingleEmployee()
         {
+            Employee emp = null; ;
             SqlConnection con = new SqlConnection();
             con.ConnectionString = "Data Source=(localdb)\\ProjectModels;Initial Catalog=HydNov26;Integrated Security=True";
 
@@ -491,11 +506,22 @@ namespace DataBase_Day_8
                 SqlCommand single = new SqlCommand();
                 single.Connection = con;
                 single.CommandType = CommandType.Text;
-                single.CommandText = "Select Name From Employee";
+                single.CommandText = "Select * From Employees where EmpNo = 8";
 
-                var result = single.ExecuteScalar();
+                SqlDataReader dr = single.ExecuteReader();
+                if (dr.Read())
+                {
+                    emp = new Employee
+                    {
+                        EmpNo = Convert.ToInt32(dr["EmpNo"]),
+                        Name = dr["Name"].ToString(),
+                        Basic = Convert.ToDecimal(dr["Basic"]),
+                        DeptNo = Convert.ToInt32(dr["DeptNo"])
+                    };
+                }
+                
             }
-             catch(Exception e)
+            catch(Exception e)
             {
                 Console.WriteLine(e.Message);
             }
@@ -504,6 +530,7 @@ namespace DataBase_Day_8
                 con.Close();
                 Console.WriteLine("Closed....");
             }
+            return emp;
         }
     }
     public class Employee
